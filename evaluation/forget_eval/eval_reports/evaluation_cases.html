@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Memory Evaluation Report</title>
+  <style>
+    body { font-family: Segoe UI, Arial, sans-serif; margin: 24px; color: #1f2937; background: #f8fafc; }
+    h1 { margin: 0 0 16px; }
+    .summary { display: grid; grid-template-columns: repeat(4, minmax(120px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .card { background: #fff; border: 1px solid #d8dee8; border-radius: 6px; padding: 12px; }
+    .card span { display: block; color: #64748b; font-size: 12px; margin-top: 4px; }
+    .score { font-size: 24px; font-weight: 700; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #d8dee8; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+    th { background: #eef2f7; font-size: 13px; }
+    .bar { width: 180px; height: 14px; background: #e5e7eb; border-radius: 3px; overflow: hidden; }
+    .fill { height: 100%; }
+    .good { background: #15803d; }
+    .mid { background: #ca8a04; }
+    .bad { background: #dc2626; }
+    .pass { color: #15803d; font-weight: 700; }
+    .fail { color: #dc2626; font-weight: 700; }
+    code { white-space: pre-wrap; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Memory Evaluation Report</h1>
+  <div class="summary">
+    <div class="card"><b>Total</b><div class="score">10</div></div>
+    <div class="card"><b>Passed</b><div class="score">10</div></div>
+    <div class="card"><b>Failed</b><div class="score">0</div></div>
+    <div class="card"><b>Average Score</b><div class="score">0.6457</div></div>
+  </div>
+  <div class="summary"><div class='card'><b>conflict</b><span>2 cases</span><div class='score'>0.5000</div></div>
+<div class='card'><b>forgetting</b><span>2 cases</span><div class='score'>0.5000</div></div>
+<div class='card'><b>latency</b><span>1 cases</span><div class='score'>0.2235</div></div>
+<div class='card'><b>preference</b><span>2 cases</span><div class='score'>0.8333</div></div>
+<div class='card'><b>preference_empty_success</b><span>1 cases</span><div class='score'>1.0000</div></div>
+<div class='card'><b>retrieval</b><span>2 cases</span><div class='score'>0.7833</div></div></div>
+  <table>
+    <thead><tr><th>Case</th><th>Kind</th><th>Score</th><th>Visual</th><th>Expected</th><th>Verdict</th><th>Details</th></tr></thead>
+    <tbody><tr><td>preference_exact_match</td><td>preference</td><td>1.0000</td><td><div class='bar'><div class='fill good' style='width:100.0%'></div></div></td><td>&gt;= 1.0</td><td class='pass'>PASS</td><td><code>{&quot;precision&quot;: 1.0, &quot;recall&quot;: 1.0, &quot;f1&quot;: 1.0}</code></td></tr>
+<tr><td>preference_false_positive</td><td>preference</td><td>0.6667</td><td><div class='bar'><div class='fill mid' style='width:66.7%'></div></div></td><td>&gt;= 0.6 and &lt;= 0.7</td><td class='pass'>PASS</td><td><code>{&quot;precision&quot;: 0.5, &quot;recall&quot;: 1.0, &quot;f1&quot;: 0.666667}</code></td></tr>
+<tr><td>preference_empty_negative</td><td>preference_empty_success</td><td>1.0000</td><td><div class='bar'><div class='fill good' style='width:100.0%'></div></div></td><td>&gt;= 1.0</td><td class='pass'>PASS</td><td><code>{&quot;precision&quot;: 1.0, &quot;recall&quot;: 1.0, &quot;f1&quot;: 1.0}</code></td></tr>
+<tr><td>retrieval_top1_hit</td><td>retrieval</td><td>1.0000</td><td><div class='bar'><div class='fill good' style='width:100.0%'></div></div></td><td>&gt;= 1.0</td><td class='pass'>PASS</td><td><code>{&quot;recall_at_1&quot;: 1.0, &quot;recall_at_3&quot;: 1.0, &quot;precision_at_1&quot;: 1.0, &quot;mrr&quot;: 1.0, &quot;ndcg&quot;: 1.0}</code></td></tr>
+<tr><td>retrieval_late_hit_penalty</td><td>retrieval</td><td>0.5667</td><td><div class='bar'><div class='fill mid' style='width:56.7%'></div></div></td><td>&gt;= 0.4 and &lt;= 0.8</td><td class='pass'>PASS</td><td><code>{&quot;recall_at_1&quot;: 0.0, &quot;recall_at_3&quot;: 1.0, &quot;precision_at_1&quot;: 0.0, &quot;mrr&quot;: 0.333333, &quot;ndcg&quot;: 0.5}</code></td></tr>
+<tr><td>conflict_duplicate_correct</td><td>conflict</td><td>1.0000</td><td><div class='bar'><div class='fill good' style='width:100.0%'></div></div></td><td>&gt;= 1.0</td><td class='pass'>PASS</td><td><code>{&quot;precision&quot;: 1.0, &quot;recall&quot;: 1.0, &quot;f1&quot;: 1.0}</code></td></tr>
+<tr><td>conflict_wrong_resolution</td><td>conflict</td><td>0.0000</td><td><div class='bar'><div class='fill bad' style='width:0.0%'></div></div></td><td>&lt;= 0.0</td><td class='pass'>PASS</td><td><code>{&quot;precision&quot;: 0.0, &quot;recall&quot;: 0.0, &quot;f1&quot;: 0.0}</code></td></tr>
+<tr><td>forgetting_full_success</td><td>forgetting</td><td>1.0000</td><td><div class='bar'><div class='fill good' style='width:100.0%'></div></div></td><td>&gt;= 1.0</td><td class='pass'>PASS</td><td><code>{&quot;forget_success_rate&quot;: 1.0, &quot;false_delete_rate&quot;: 0.0, &quot;leakage_rate&quot;: 0.0}</code></td></tr>
+<tr><td>forgetting_leak_and_false_delete</td><td>forgetting</td><td>0.0000</td><td><div class='bar'><div class='fill bad' style='width:0.0%'></div></div></td><td>&lt;= 0.25</td><td class='pass'>PASS</td><td><code>{&quot;forget_success_rate&quot;: 0.0, &quot;false_delete_rate&quot;: 1.0, &quot;leakage_rate&quot;: 1.0}</code></td></tr>
+<tr><td>latency_sla_violation</td><td>latency</td><td>0.2235</td><td><div class='bar'><div class='fill bad' style='width:22.3%'></div></div></td><td>&gt;= 0.1 and &lt;= 0.25</td><td class='pass'>PASS</td><td><code>{&quot;p95&quot;: 1140.0, &quot;p99&quot;: 1188.0, &quot;sample_confidence&quot;: 0.52, &quot;sla_score&quot;: 0.429736}</code></td></tr></tbody>
+  </table>
+</body>
+</html>
