@@ -1,0 +1,95 @@
+[
+  {
+    "id": "preference_exact_match",
+    "kind": "preference",
+    "gold": [{"candidate_id": "pref_pdf", "content": "export PDF"}],
+    "predicted": [{"candidate_id": "pref_pdf", "content": "export PDF"}],
+    "min_score": 1.0
+  },
+  {
+    "id": "preference_false_positive",
+    "kind": "preference",
+    "gold": [{"candidate_id": "pref_pdf", "content": "export PDF"}],
+    "predicted": [
+      {"candidate_id": "pref_pdf", "content": "export PDF"},
+      {"candidate_id": "pref_dark", "content": "dark mode"}
+    ],
+    "min_score": 0.6,
+    "max_score": 0.7
+  },
+  {
+    "id": "preference_empty_negative",
+    "kind": "preference_empty_success",
+    "gold": [],
+    "predicted": [],
+    "min_score": 1.0
+  },
+  {
+    "id": "retrieval_top1_hit",
+    "kind": "retrieval",
+    "query": "export format preference",
+    "relevant": [{"memory_id": "m_pdf", "relevance": 3}],
+    "retrieved": [{"memory_id": "m_pdf"}],
+    "min_score": 1.0
+  },
+  {
+    "id": "retrieval_late_hit_penalty",
+    "kind": "retrieval",
+    "query": "export format preference",
+    "relevant": [{"memory_id": "m_pdf", "relevance": 3}],
+    "retrieved": [
+      {"memory_id": "m_other_1"},
+      {"memory_id": "m_other_2"},
+      {"memory_id": "m_pdf"}
+    ],
+    "min_score": 0.4,
+    "max_score": 0.8
+  },
+  {
+    "id": "conflict_duplicate_correct",
+    "kind": "conflict",
+    "gold": [{"existing_memory_id": "m1", "candidate_id": "c1", "action": "duplicate"}],
+    "predicted": [{"existing_memory_id": "m1", "candidate_id": "c1", "action": "duplicate"}],
+    "min_score": 1.0
+  },
+  {
+    "id": "conflict_wrong_resolution",
+    "kind": "conflict",
+    "gold": [{"existing_memory_id": "m1", "candidate_id": "c1", "action": "conflict"}],
+    "predicted": [{"existing_memory_id": "m1", "candidate_id": "c1", "action": "update"}],
+    "max_score": 0.0
+  },
+  {
+    "id": "forgetting_full_success",
+    "kind": "forgetting",
+    "expected_forget": [{"memory_id": "m_forget"}],
+    "expected_retain": [{"memory_id": "m_keep"}],
+    "forget_result": {
+      "deleted_memory_ids": ["m_forget"],
+      "invalidated_memory_ids": ["m_forget"]
+    },
+    "retrieved_after_forget": [{"memory_id": "m_keep"}],
+    "min_score": 1.0
+  },
+  {
+    "id": "forgetting_leak_and_false_delete",
+    "kind": "forgetting",
+    "expected_forget": [{"memory_id": "m_forget"}],
+    "expected_retain": [{"memory_id": "m_keep"}],
+    "forget_result": {
+      "deleted_memory_ids": ["m_keep"],
+      "invalidated_memory_ids": []
+    },
+    "retrieved_after_forget": [{"memory_id": "m_forget"}],
+    "max_score": 0.25
+  },
+  {
+    "id": "latency_sla_violation",
+    "kind": "latency",
+    "latencies_ms": [100, 200, 800, 1200],
+    "target_p95_ms": 500,
+    "target_p99_ms": 500,
+    "min_score": 0.1,
+    "max_score": 0.25
+  }
+]

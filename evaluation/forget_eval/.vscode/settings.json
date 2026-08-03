@@ -1,0 +1,13 @@
+{
+  "python.defaultInterpreterPath": "C:\\Users\\HP\\miniconda3\\envs\\minicode\\python.exe",
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestArgs": [
+    "tests"
+  ],
+  "python.terminal.activateEnvironment": true,
+  "code-runner.executorMap": {
+    "python": "\"C:\\Users\\HP\\miniconda3\\envs\\minicode\\python.exe\" -u"
+  },
+  "code-runner.runInTerminal": true
+}

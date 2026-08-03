@@ -1,0 +1,161 @@
+{
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "average_score": 0.64568,
+    "by_kind": {
+      "preference": {
+        "count": 2,
+        "average_score": 0.833333
+      },
+      "preference_empty_success": {
+        "count": 1,
+        "average_score": 1.0
+      },
+      "retrieval": {
+        "count": 2,
+        "average_score": 0.783334
+      },
+      "conflict": {
+        "count": 2,
+        "average_score": 0.5
+      },
+      "forgetting": {
+        "count": 2,
+        "average_score": 0.5
+      },
+      "latency": {
+        "count": 1,
+        "average_score": 0.223463
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "preference_exact_match",
+      "kind": "preference",
+      "score": 1.0,
+      "expected": ">= 1.0",
+      "verdict": "PASS",
+      "details": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "id": "preference_false_positive",
+      "kind": "preference",
+      "score": 0.666667,
+      "expected": ">= 0.6 and <= 0.7",
+      "verdict": "PASS",
+      "details": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.666667
+      }
+    },
+    {
+      "id": "preference_empty_negative",
+      "kind": "preference_empty_success",
+      "score": 1.0,
+      "expected": ">= 1.0",
+      "verdict": "PASS",
+      "details": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "id": "retrieval_top1_hit",
+      "kind": "retrieval",
+      "score": 1.0,
+      "expected": ">= 1.0",
+      "verdict": "PASS",
+      "details": {
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "precision_at_1": 1.0,
+        "mrr": 1.0,
+        "ndcg": 1.0
+      }
+    },
+    {
+      "id": "retrieval_late_hit_penalty",
+      "kind": "retrieval",
+      "score": 0.566667,
+      "expected": ">= 0.4 and <= 0.8",
+      "verdict": "PASS",
+      "details": {
+        "recall_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "precision_at_1": 0.0,
+        "mrr": 0.333333,
+        "ndcg": 0.5
+      }
+    },
+    {
+      "id": "conflict_duplicate_correct",
+      "kind": "conflict",
+      "score": 1.0,
+      "expected": ">= 1.0",
+      "verdict": "PASS",
+      "details": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    {
+      "id": "conflict_wrong_resolution",
+      "kind": "conflict",
+      "score": 0.0,
+      "expected": "<= 0.0",
+      "verdict": "PASS",
+      "details": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    {
+      "id": "forgetting_full_success",
+      "kind": "forgetting",
+      "score": 1.0,
+      "expected": ">= 1.0",
+      "verdict": "PASS",
+      "details": {
+        "forget_success_rate": 1.0,
+        "false_delete_rate": 0.0,
+        "leakage_rate": 0.0
+      }
+    },
+    {
+      "id": "forgetting_leak_and_false_delete",
+      "kind": "forgetting",
+      "score": 0.0,
+      "expected": "<= 0.25",
+      "verdict": "PASS",
+      "details": {
+        "forget_success_rate": 0.0,
+        "false_delete_rate": 1.0,
+        "leakage_rate": 1.0
+      }
+    },
+    {
+      "id": "latency_sla_violation",
+      "kind": "latency",
+      "score": 0.223463,
+      "expected": ">= 0.1 and <= 0.25",
+      "verdict": "PASS",
+      "details": {
+        "p95": 1140.0,
+        "p99": 1188.0,
+        "sample_confidence": 0.52,
+        "sla_score": 0.429736
+      }
+    }
+  ]
+}
